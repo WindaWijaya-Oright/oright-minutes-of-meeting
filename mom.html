@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>O'right Meeting Minutes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Figtree:wght@400;500;600;700&display=swap');
+:root{--bg:#FAF9F4;--panel:#fff;--border:#E6E8DE;--ink:#14302B;--ink-soft:#46584F;--ink-faint:#5D6C63;--brand:#1F5C4A;--deep:#14463A;--sage:#EEF3E6;--green:#3C6E1F;--green-soft:#ECF4DF;--amber:#805500;--amber-soft:#FBEFCF;--red:#AE3B32;--red-soft:#F9E8E4;--blue:#2F5A7A;--blue-soft:#E7F0F6}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Figtree','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+h1,h2,h3{font-family:'Jost','Figtree',sans-serif;margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 80px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.ui{margin-left:auto;display:flex;gap:6px}
+.ui button{padding:5px 12px;font-size:13px}
+.ui button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.top img{height:34px}
+h1{font-size:26px;font-weight:600}
+.lead{color:var(--ink-soft);margin:2px 0 22px;font-size:14.5px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:20px;box-shadow:0 4px 24px rgba(13,49,47,.06);padding:22px 24px;margin-bottom:18px}
+.card h2{font-size:17px;font-weight:600;margin-bottom:4px}
+.sub{color:var(--ink-faint);font-size:13px;margin:0 0 14px}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:14px 0 5px}
+input[type=text],input[type=password],select,textarea{width:100%;border:1px solid #C9D2C4;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+input[type=file]{font:inherit;font-size:13.5px;max-width:100%}
+textarea{min-height:200px;resize:vertical;line-height:1.55}
+textarea[readonly]{background:#F4F6EF}
+.consent{display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:13.5px;cursor:pointer}
+.consent input{margin-top:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button{font:inherit;font-weight:600;font-size:13.5px;border-radius:10px;padding:9px 18px;cursor:pointer;border:1px solid #C9D2C4;background:#fff;color:var(--ink)}
+button:hover:not(:disabled){background:#F4F6EF}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover:not(:disabled){background:var(--deep)}
+button:disabled{opacity:.5;cursor:default}
+.note{border-radius:10px;padding:9px 12px;font-size:13.5px;margin-top:12px}
+.note.blue{background:var(--blue-soft);color:var(--blue)}
+.note.green{background:var(--green-soft);color:var(--green)}
+.note.amber{background:var(--amber-soft);color:var(--amber)}
+.note.red{background:var(--red-soft);color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.two{grid-template-columns:1fr}.card{padding:18px 16px}}
+#out{border:1px solid var(--border);border-radius:12px;padding:20px 22px;background:#fff;outline:none;margin-top:14px}
+#out:focus{border-color:var(--brand)}
+#out h2{font-size:21px;margin-bottom:12px}
+#out h3{font-size:15px;margin:18px 0 6px;color:var(--deep)}
+#out p{margin:0 0 6px;font-size:14.5px}
+#out ul{margin:0;padding-left:20px;font-size:14.5px}
+#out li{margin:3px 0}
+#out table{border-collapse:collapse;width:100%;font-size:14px;margin-top:4px}
+#out th,#out td{border:1px solid var(--border);padding:6px 9px;text-align:left;vertical-align:top}
+#out th{background:var(--sage);font-size:12.5px}
+.hint{font-size:12.5px;color:var(--ink-faint);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="oright-logo-official.png" alt="O'right" onerror="this.style.display='none'"><h1 data-t="title"></h1>
+    <div class="ui" role="group" aria-label="Language / 語言"><button id="uiEn" onclick="setUi('en')">EN</button><button id="uiZh" onclick="setUi('zh')">中文</button></div></div>
+  <p class="lead" data-t="lead"></p>
+
+  <div class="card">
+    <h2 data-t="s1"></h2>
+    <p class="sub" data-t="s1sub"></p>
+    <label class="f" for="rec" data-t="fileLbl"></label>
+    <input type="file" id="rec" accept=".m4a,.mp3,.wav,.mp4" onchange="recPick()">
+    <label class="f" for="names" data-t="namesLbl"></label>
+    <input type="text" id="names" maxlength="300" data-ph="namesPh" autocomplete="off">
+    <label class="consent"><input type="checkbox" id="consent"><span data-t="consent"></span></label>
+    <div id="keyBox" style="display:none"><label class="f" for="key" data-t="keyLbl"></label><input type="password" id="key" autocomplete="off" data-ph="keyPh"></div>
+    <div class="row"><button class="primary" id="recBtn" onclick="recStart()"></button><button id="recStop" onclick="recStop()" style="display:none" data-t="stop"></button></div>
+    <div id="recState" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-t="s2"></h2>
+    <p class="sub" data-t="s2sub"></p>
+    <textarea id="raw" data-ph="rawPh"></textarea>
+    <div class="two">
+      <div><label class="f" for="lang" data-t="langLbl"></label>
+        <select id="lang"><option value="en">English</option><option value="zh-tw">繁體中文</option></select></div>
+    </div>
+    <div class="row"><button class="primary" id="tidyBtn" onclick="tidy()" data-t="tidy"></button><button id="clearBtn" onclick="startOver()" data-t="startOver"></button></div>
+    <div id="tidyState" aria-live="polite"></div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none">
+    <h2 data-t="s3"></h2>
+    <p class="sub" data-t="s3sub"></p>
+    <div class="row" style="margin-top:0"><button class="primary" id="copyBtn" onclick="copyOut()" data-t="copy"></button><button id="dlBtn" onclick="downloadOut()" data-t="dl"></button></div>
+    <div id="copyState" aria-live="polite"></div>
+    <div id="out" contenteditable="true" spellcheck="false"></div>
+  </div>
+</div>
+<script>
+const N8N_BASE = 'https://n8n.orightai.com/webhook';
+const $ = id => document.getElementById(id);
+const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k, v){ try { if(v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
+function say(id, color, text){ const e = $(id); if(e) e.innerHTML = text ? '<div class="note ' + color + '">' + escH(text) + '</div>' : ''; }
+function grow(t){ t.style.height = 'auto'; t.style.height = Math.min(Math.max(t.scrollHeight + 4, 200), 520) + 'px'; }
+$('raw').addEventListener('input', () => grow($('raw')));
+
+/* ---------- Recording -> transcript (talks to n8n /minutes-transcribe) ----------
+   The server rejects uploads of a few MB (HTTP 413), so the audio is cut in the browser into parts of at most 90 s
+   (16 kHz mono WAV, under 2.9 MB), cut at the quietest point between 60 and 90 s, and sent one at a time. */
+const REC = { job:null, MIN_S:60, MAX_S:90, TIMEOUT_MS:200000, WAITS:[8000, 30000], WHOLE_MAX:150 * 1024 * 1024 };
+let TIDYING = false;
+const recRunning = () => !!(REC.job && REC.job.running);
+function recButtons(){
+  const j = REC.job, run = recRunning();
+  const b = $('recBtn');
+  b.disabled = run || !!(j && j.finished);
+  b.textContent = run ? t('recRun') : (j && j.parts && !j.finished && j.next > 0) ? t('recCont', j.next + 1) : t('recBtn');
+  $('recStop').style.display = run ? '' : 'none';
+  ['rec', 'consent', 'names'].forEach(id => { $(id).disabled = run; });
+  $('raw').readOnly = run;
+  $('tidyBtn').disabled = run || TIDYING;
+  $('clearBtn').disabled = run || TIDYING;
+}
+function recReset(){ const j = REC.job; if(j){ j.running = false; if(j.abort) j.abort.abort(); if(j.wake) j.wake(); } REC.job = null; }
+function recPick(){ recReset(); say('recState', '', ''); recButtons(); }
+function recStop(){
+  const j = REC.job; if(!j || !j.running) return;
+  j.running = false; if(j.abort) j.abort.abort(); if(j.wake) j.wake();
+  say('recState', 'amber', j.parts && j.next > 0 ? t('stoppedParts', j.next, j.parts.length) : t('stopped'));
+  recButtons();
+}
+window.addEventListener('beforeunload', e => { if(recRunning() || TIDYING || $('raw').value.trim() || $('resultCard').style.display !== 'none'){ e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- Interface language (English / 中文) ---------- */
+const I18N = {
+  en: {
+    title:'Meeting Minutes', pageTitle:"O'right Meeting Minutes",
+    lead:'Upload a meeting recording or paste your notes. AI turns it into tidy minutes, with section titles chosen to fit the meeting. Works for any meeting, in English or Mandarin.',
+    s1:'1. Recording', s1sub:'Optional. Skip this step if you already have a transcript or notes: paste them in step 2.',
+    fileLbl:'Recording file (m4a, mp3, wav or mp4)', namesLbl:'Names and terms in this meeting (optional)', namesPh:'Company, people, product names, as you want them spelled',
+    consent:'All attendees agreed to be recorded and to have the recording transcribed by AI', keyLbl:'Team key', keyPh:"Same team key as the O'right dashboard",
+    recBtn:'Transcribe recording', recRun:'Transcribing…', recCont:n => 'Continue from part ' + n, stop:'Stop',
+    s2:'2. Transcript or notes', s2sub:'The transcript appears here. You can fix it or paste your own text. English and Mandarin can be mixed.', rawPh:'Transcript or notes',
+    langLbl:'Write the minutes in', tidy:'Tidy with AI', startOver:'Start over',
+    s3:'3. Minutes', s3sub:'You can edit the text below before copying. Check names, numbers and owners against the recording.', copy:'Copy', dl:'Download .txt',
+    pickFile:'Choose a recording first (m4a, mp3, wav or mp4).', badType:'This file type is not supported. Use m4a, mp3, wav or mp4.',
+    needConsent:'Tick the box to confirm that all attendees agreed.', needKey:'Type the team key first.',
+    reading:'Reading the recording. A long file can take a while. Keep this tab open.', readingPct:p => 'Reading the recording: ' + p + '%. Keep this tab open.',
+    cantRead:'This browser could not read audio from the file. Check that it plays, or export the audio as m4a or mp3.',
+    tooLarge:'This file is too large to read in the browser. Export the audio only, as m4a, and upload that.',
+    status:(i, n, left) => 'Transcribing part ' + i + ' of ' + n + '.' + (left ? ' About ' + left + ' min left.' : '') + ' Keep this tab open.',
+    retry:(i, m) => 'Part ' + i + ' failed (' + m + ') Trying again…',
+    doneOk:n => 'Done: ' + n + ' part' + (n === 1 ? '' : 's') + ' transcribed. Names, numbers and prices can be wrong, and speakers are not labelled. Check the transcript, then press Tidy with AI.',
+    noSpeech:'No speech was found in this recording.', stopped:'Stopped.', stoppedParts:(k, n) => 'Stopped. ' + k + ' of ' + n + ' parts are in the transcript.',
+    stoppedAt:(i, n) => 'Stopped at part ' + i + ' of ' + n + ': ', soFar:' The text so far is in the transcript.',
+    slow:'The server took too long to answer.', network:'Could not reach the server (network problem, or the upload was blocked).',
+    notActiveT:'The minutes-transcribe workflow is not active in n8n.', http413:'The server rejected the upload size (HTTP 413).', badAnswer:s => 'The server did not answer correctly (HTTP ' + s + ').',
+    keyBadCont:'The key was not accepted. Type the team key, then continue.', keyBadTidy:'The key was not accepted. Type the team key, then press Tidy with AI again.',
+    needText:'Add a transcript or notes first (at least a few sentences).', tidying:'Tidying. A long meeting can take about a minute. Keep this tab open.',
+    slowTidy:'The server took too long to answer. Try again.', noReach:'Could not reach the server.', notActiveM:'The minutes-tidy workflow is not active in n8n.', tooShort:'The text is too short.',
+    tidyDone:'Done. The minutes are below.', copied:'Copied. Paste it into an email, Word or Google Docs.', copyBlocked:'The browser blocked copying. The text is selected: press Ctrl+C (Cmd+C on Mac).',
+    confirmClear:'Clear the transcript and the minutes?\n\nThis cannot be undone.',
+    summary:'Summary', decisions:'Decisions', actions:'Action items', owner:'Owner', task:'Task', due:'Due', untitled:'meeting-minutes', errors:{}
+  },
+  zh: {
+    title:'會議紀錄', pageTitle:"O'right 會議紀錄",
+    lead:'上傳會議錄音，或直接貼上筆記，AI 會整理成會議紀錄，段落標題會依這場會議的內容自動決定。任何會議都能用，中文或英文都可以。',
+    s1:'1. 錄音', s1sub:'可以跳過。如果已經有逐字稿或筆記，直接在步驟 2 貼上就好。',
+    fileLbl:'錄音檔（m4a、mp3、wav 或 mp4）', namesLbl:'這場會議出現的人名和專有名詞（選填）', namesPh:'公司、人名、產品名稱，照你希望的寫法填',
+    consent:'所有與會者都同意錄音，也同意用 AI 把錄音轉成文字', keyLbl:'團隊金鑰', keyPh:"和 O'right 儀表板用的同一組團隊金鑰",
+    recBtn:'開始轉成文字', recRun:'轉換中…', recCont:n => '從第 ' + n + ' 段繼續', stop:'停止',
+    s2:'2. 逐字稿或筆記', s2sub:'逐字稿會出現在這裡，可以直接修改，也可以貼上自己的文字。中文和英文可以混用。', rawPh:'逐字稿或筆記',
+    langLbl:'會議紀錄的語言', tidy:'AI 整理', startOver:'重新開始',
+    s3:'3. 會議紀錄', s3sub:'複製前可以直接修改下面的文字。請對照錄音確認人名、數字和負責人。', copy:'複製', dl:'下載 .txt',
+    pickFile:'請先選擇錄音檔（m4a、mp3、wav 或 mp4）。', badType:'不支援這個檔案格式，請使用 m4a、mp3、wav 或 mp4。',
+    needConsent:'請勾選，確認所有與會者都同意錄音。', needKey:'請先輸入團隊金鑰。',
+    reading:'正在讀取錄音，檔案很長的話需要一點時間，請不要關閉這個分頁。', readingPct:p => '正在讀取錄音：' + p + '%，請不要關閉這個分頁。',
+    cantRead:'瀏覽器讀不到這個檔案的聲音。請確認檔案可以正常播放，或把聲音另存成 m4a 或 mp3。',
+    tooLarge:'這個檔案太大，瀏覽器讀不了。請只匯出聲音（m4a）再上傳。',
+    status:(i, n, left) => '正在轉換第 ' + i + ' 段，共 ' + n + ' 段。' + (left ? '還需要約 ' + left + ' 分鐘。' : '') + '請不要關閉這個分頁。',
+    retry:(i, m) => '第 ' + i + ' 段失敗（' + m + '），正在重試…',
+    doneOk:n => '完成：共轉換 ' + n + ' 段。人名、數字和價格可能會有錯，也不會標示是誰在說話。請檢查逐字稿，再按「AI 整理」。',
+    noSpeech:'這個錄音裡沒有偵測到說話聲。', stopped:'已停止。', stoppedParts:(k, n) => '已停止。已轉換 ' + k + ' 段（共 ' + n + ' 段）。',
+    stoppedAt:(i, n) => '在第 ' + i + ' 段（共 ' + n + ' 段）停止：', soFar:'目前轉好的文字在逐字稿裡。',
+    slow:'伺服器回應太久。', network:'連不上伺服器（可能是網路問題，或上傳被擋住）。',
+    notActiveT:'n8n 裡的 minutes-transcribe 流程沒有啟用。', http413:'伺服器拒絕了這個上傳大小（HTTP 413）。', badAnswer:s => '伺服器的回應不正確（HTTP ' + s + '）。',
+    keyBadCont:'金鑰不正確。請輸入團隊金鑰後再繼續。', keyBadTidy:'金鑰不正確。請輸入團隊金鑰後，再按一次「AI 整理」。',
+    needText:'請先貼上逐字稿或筆記（至少幾句話）。', tidying:'AI 整理中，很長的會議可能要一分鐘左右，請不要關閉這個分頁。',
+    slowTidy:'伺服器回應太久，請再試一次。', noReach:'連不上伺服器。', notActiveM:'n8n 裡的 minutes-tidy 流程沒有啟用。', tooShort:'文字太短。',
+    tidyDone:'完成，會議紀錄在下面。', copied:'已複製，可以直接貼到電子郵件、Word 或 Google 文件。', copyBlocked:'瀏覽器擋住了複製。文字已經選取，請按 Ctrl+C（Mac 按 Cmd+C）。',
+    confirmClear:'要清除逐字稿和會議紀錄嗎？\n\n清除後無法復原。',
+    summary:'摘要', decisions:'決議', actions:'待辦事項', owner:'負責人', task:'事項', due:'期限', untitled:'會議紀錄',
+    errors:{
+      CONSENT_REQUIRED:'請先確認所有與會者都同意錄音。', NO_AUDIO:'沒有收到錄音檔。', FILE_TYPE_NOT_SUPPORTED:'不支援這個檔案格式。', FILE_TOO_LARGE:'檔案太大。',
+      SETUP_NEEDED:'伺服器還沒設定好團隊金鑰。', CONFIG_READ_FAILED:'伺服器讀不到設定。', AI_ERROR:'AI 服務發生錯誤。', AI_REFUSED:'AI 拒絕處理這段內容。',
+      AI_OUTPUT_CUT_OFF:'AI 的回覆被截斷了，內容可能太長。', AI_OUTPUT_UNREADABLE:'AI 的回覆無法讀取，請再試一次。', AI_OUTPUT_EMPTY:'AI 沒有整理出內容，請檢查逐字稿。',
+      NOTES_TOO_SHORT:'文字太短。', NOTES_TOO_LONG:'文字太長，請分段處理。'
+    }
+  }
+};
+let UI = 'en';
+const t = (k, ...a) => { const v = (I18N[UI] && I18N[UI][k] !== undefined) ? I18N[UI][k] : I18N.en[k]; return typeof v === 'function' ? v(...a) : v; };
+/* server error text: in Chinese the plain-language line comes first, the original code stays in brackets for IT */
+function srvErr(err){
+  const code = String(err).split(/[:( ]/)[0], z = I18N.zh.errors[code];
+  return UI === 'zh' && z ? z + '（' + err + '）' : err;
+}
+function applyUi(){
+  document.documentElement.lang = UI === 'zh' ? 'zh-Hant' : 'en'; document.title = t('pageTitle');
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+  document.querySelectorAll('[data-ph]').forEach(e => { e.placeholder = t(e.dataset.ph); });
+  $('uiEn').classList.toggle('on', UI === 'en'); $('uiZh').classList.toggle('on', UI === 'zh');
+  $('lang').value = UI === 'zh' ? 'zh-tw' : 'en';
+  recButtons();
+}
+function setUi(l){ UI = l; try { localStorage.setItem('oright_minutes_ui', l); } catch(e){} applyUi(); }
+/* Reading the audio. Decoding a whole one-hour video at once crashes the browser tab, so for m4a / mp4 the AAC audio track is
+   located in the file's index and decoded about 3 minutes at a time. Anything else is decoded in one go, with a size limit. */
+const recCtx = () => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 16000);   // decoding in a 16 kHz context also resamples
+async function recDecodePiece(buf){
+  const audio = await recCtx().decodeAudioData(buf), n = audio.length, c = audio.numberOfChannels;
+  if(c === 1) return { samples:audio.getChannelData(0), rate:audio.sampleRate };
+  const mono = new Float32Array(n);
+  for(let k = 0; k < c; k++){ const d = audio.getChannelData(k); for(let i = 0; i < n; i++) mono[i] += d[i] / c; }
+  return { samples:mono, rate:audio.sampleRate };
+}
+/* returns { sizes, offsets, adts:[profile, frequency index, channels] } for the first AAC track, or null if the file is laid out differently */
+async function recMp4Track(file){
+  const read = async (a, b) => new DataView(await file.slice(a, b).arrayBuffer());
+  const type = (v, o) => String.fromCharCode(v.getUint8(o), v.getUint8(o + 1), v.getUint8(o + 2), v.getUint8(o + 3));
+  let moov = null;
+  for(let at = 0; at + 8 <= file.size;){
+    const h = await read(at, at + 16); let len = h.getUint32(0), head = 8;
+    if(len === 1){ len = h.getUint32(8) * 4294967296 + h.getUint32(12); head = 16; } else if(len === 0) len = file.size - at;
+    if(len < head) return null;
+    if(type(h, 4) === 'moov'){ moov = await read(at + head, at + len); break; }
+    at += len;
+  }
+  if(!moov) return null;
+  const boxes = (from, to) => { const out = []; for(let o = from; o + 8 <= to;){ const len = moov.getUint32(o); if(len < 8 || o + len > to) break; out.push({ t:type(moov, o + 4), a:o + 8, b:o + len }); o += len; } return out; };
+  const child = (box, t) => box && boxes(box.a, box.b).find(x => x.t === t);
+  for(const trak of boxes(0, moov.byteLength).filter(x => x.t === 'trak')){
+    const mdia = child(trak, 'mdia'), hdlr = child(mdia, 'hdlr'); if(!hdlr || type(moov, hdlr.a + 8) !== 'soun') continue;
+    const stbl = child(child(mdia, 'minf'), 'stbl'), stsd = child(stbl, 'stsd'), stsz = child(stbl, 'stsz'), stsc = child(stbl, 'stsc'), stco = child(stbl, 'stco'), co64 = child(stbl, 'co64');
+    if(!stsd || !stsz || !stsc || !(stco || co64) || type(moov, stsd.a + 12) !== 'mp4a') return null;
+    /* decoder settings live in the "esds" box */
+    let o = stsd.a + 16; while(o + 4 < stsd.b && type(moov, o) !== 'esds') o++;
+    if(o + 4 >= stsd.b) return null;
+    o += 8;
+    const desc = tag => { if(moov.getUint8(o++) !== tag) return false; while(moov.getUint8(o++) & 128){} return true; };
+    if(!desc(3)) return null;
+    const flags = moov.getUint8(o + 2); o += 3; if(flags & 128) o += 2; if(flags & 64) o += 1 + moov.getUint8(o); if(flags & 32) o += 2;
+    if(!desc(4) || moov.getUint8(o) !== 0x40) return null;
+    o += 13; if(!desc(5)) return null;
+    const cfg = moov.getUint16(o), object = cfg >> 11, freq = (cfg >> 7) & 15, channels = (cfg >> 3) & 15;
+    if(![2, 5, 29].includes(object) || freq > 12 || channels < 1 || channels > 7) return null;
+    /* where every audio frame sits in the file */
+    const fixed = moov.getUint32(stsz.a + 4), count = moov.getUint32(stsz.a + 8);
+    if(!count) return null;
+    const sizes = new Uint32Array(count), offsets = new Float64Array(count);
+    for(let i = 0; i < count; i++) sizes[i] = fixed || moov.getUint32(stsz.a + 12 + i * 4);
+    const big = !stco, table = stco || co64, chunks = moov.getUint32(table.a + 4), runs = moov.getUint32(stsc.a + 4);
+    let s = 0, run = 0;
+    for(let c = 0; c < chunks && s < count; c++){
+      while(run + 1 < runs && moov.getUint32(stsc.a + 8 + (run + 1) * 12) <= c + 1) run++;
+      let at = big ? moov.getUint32(table.a + 8 + c * 8) * 4294967296 + moov.getUint32(table.a + 12 + c * 8) : moov.getUint32(table.a + 8 + c * 4);
+      for(let k = moov.getUint32(stsc.a + 12 + run * 12); k > 0 && s < count; k--, s++){ offsets[s] = at; at += sizes[s]; }
+    }
+    return s === count ? { sizes, offsets, adts:[1, freq, channels] } : null;
+  }
+  return null;
+}
+async function recDecodeTrack(file, tr, progress){
+  const PER = 8000, count = tr.sizes.length, pieces = [], [profile, freq, ch] = tr.adts;
+  let total = 0, rate = 16000;
+  for(let a = 0; a < count; a += PER){
+    const b = Math.min(count, a + PER);
+    let lo = Infinity, hi = 0, bytes = 0;
+    for(let i = a; i < b; i++){ lo = Math.min(lo, tr.offsets[i]); hi = Math.max(hi, tr.offsets[i] + tr.sizes[i]); bytes += tr.sizes[i] + 7; }
+    if(hi > file.size) throw new Error('incomplete file');
+    const src = new Uint8Array(await file.slice(lo, hi).arrayBuffer()), out = new Uint8Array(bytes);
+    for(let i = a, p = 0; i < b; i++){
+      const len = tr.sizes[i] + 7, from = tr.offsets[i] - lo;   // each frame gets a 7-byte ADTS header so the browser can decode it on its own
+      out.set([0xFF, 0xF1, (profile << 6) | (freq << 2) | (ch >> 2), ((ch & 3) << 6) | (len >> 11), (len >> 3) & 255, ((len & 7) << 5) | 31, 0xFC], p);
+      out.set(src.subarray(from, from + tr.sizes[i]), p + 7); p += len;
+    }
+    const piece = await recDecodePiece(out.buffer);
+    rate = piece.rate; total += piece.samples.length; pieces.push(piece.samples);
+    if(progress(Math.round(b / count * 100)) === false) return null;
+  }
+  const samples = new Float32Array(total);
+  for(let i = 0, p = 0; i < pieces.length; i++){ samples.set(pieces[i], p); p += pieces[i].length; pieces[i] = null; }
+  return { samples, rate };
+}
+async function recDecode(file, progress){
+  if(/\.(m4a|mp4)$/i.test(file.name)){
+    let tr = null; try { tr = await recMp4Track(file); } catch(e){}
+    if(tr) return recDecodeTrack(file, tr, progress);
+  }
+  if(file.size > REC.WHOLE_MAX) throw recFail(t('tooLarge'), false);
+  return recDecodePiece(await file.arrayBuffer());
+}
+function recCuts(s, rate){
+  const max = REC.MAX_S * rate, min = REC.MIN_S * rate, win = Math.round(0.3 * rate), step = Math.round(0.1 * rate), parts = [];
+  let a = 0;
+  while(s.length - a > max){
+    let best = a + max, low = Infinity;
+    for(let p = a + min; p + win <= a + max; p += step){ let e = 0; for(let i = p; i < p + win; i++) e += s[i] * s[i]; if(e <= low){ low = e; best = p + (win >> 1); } }
+    parts.push([a, best]); a = best;
+  }
+  if(s.length - a >= rate / 2 || !parts.length) parts.push([a, s.length]);
+  return parts;
+}
+function recWav(s, rate){
+  const v = new DataView(new ArrayBuffer(44 + s.length * 2)), str = (o, t) => { for(let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + s.length * 2, true); str(8, 'WAVE'); str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, s.length * 2, true);
+  for(let i = 0; i < s.length; i++){ const x = Math.max(-1, Math.min(1, s[i])); v.setInt16(44 + i * 2, x < 0 ? x * 32768 : x * 32767, true); }
+  return new Blob([v.buffer], { type:'audio/wav' });
+}
+function recKeys(){ const typed = $('key').value.trim(); return [typed, lsGet('oright_prompt_token'), lsGet('oright_admin_token')].filter(Boolean).filter((t, i, a) => a.indexOf(t) === i); }
+function recFail(msg, retry){ const t = String(msg).trim(), e = new Error(/[.!?。！？）]$/.test(t) ? t : t + '.'); e.retry = !!retry; return e; }
+function askKey(){ $('keyBox').style.display = ''; $('key').focus(); }
+async function recSend(job, wav, name){
+  const keys = job.key ? [job.key] : recKeys();
+  for(const key of keys){
+    const fd = new FormData(); fd.append('token', key); fd.append('consent', 'yes'); fd.append('company', job.names); fd.append('audio', wav, name);
+    job.abort = new AbortController(); const timer = setTimeout(() => job.abort.abort(), REC.TIMEOUT_MS);
+    let res, data = null;
+    try { res = await fetch(N8N_BASE + '/minutes-transcribe', { method:'POST', body:fd, signal:job.abort.signal }); try { data = await res.json(); } catch(e){} }
+    catch(e){ throw recFail(e.name === 'AbortError' ? t('slow') : t('network'), true); }
+    finally { clearTimeout(timer); }
+    const err = String((data && data.error) || '');
+    if(data && data.ok === true){ job.key = key; if(key === $('key').value.trim()) lsSet('oright_prompt_token', key); return String(data.text || '').trim(); }
+    if(err.indexOf('BAD_KEY') === 0){ job.key = ''; continue; }
+    if(res.status === 404) throw recFail(t('notActiveT'), false);
+    if(res.status === 413) throw recFail(t('http413'), false);
+    if(err.indexOf('AI_ERROR') === 0 || err.indexOf('CONFIG_READ_FAILED') === 0) throw recFail(srvErr(err), true);
+    if(err) throw recFail(srvErr(err), false);
+    throw recFail(t('badAnswer', res.status), true);
+  }
+  askKey();
+  throw recFail(keys.length ? t('keyBadCont') : t('needKey'), false);
+}
+function recAppend(text){
+  const t = $('raw'); if(!t || !text) return;
+  t.value += (t.value && !t.value.endsWith('\n') ? '\n' : '') + text; grow(t);
+}
+async function recStart(){
+  if(recRunning()) return;
+  const file = $('rec').files[0];
+  if(!file){ say('recState', 'amber', t('pickFile')); return; }
+  if(!/\.(m4a|mp3|wav|mp4)$/i.test(file.name)){ say('recState', 'amber', t('badType')); return; }
+  if(!$('consent').checked){ say('recState', 'amber', t('needConsent')); return; }
+  if(!recKeys().length){ askKey(); say('recState', 'amber', t('needKey')); return; }
+  const job = REC.job || (REC.job = { next:0, parts:null, heard:0, names:$('names').value.trim() });
+  job.names = $('names').value.trim(); job.running = true; job.finished = false; recButtons();
+  const alive = () => REC.job === job && job.running;
+  try {
+    if(!job.parts){
+      say('recState', 'blue', t('reading'));
+      await new Promise(r => setTimeout(r, 60));
+      let audio;
+      try { audio = await recDecode(file, pct => { if(!alive()) return false; say('recState', 'blue', t('readingPct', pct)); }); }
+      catch(e){ throw e.retry === false ? e : recFail(t('cantRead'), false); }
+      if(!alive()) return;
+      job.audio = audio; job.parts = recCuts(audio.samples, audio.rate);
+    }
+    const n = job.parts.length, from = job.next, t0 = Date.now();
+    while(job.next < n){
+      const i = job.next, done = i - from;
+      const left = done ? Math.ceil((Date.now() - t0) / done * (n - i) / 60000) : 0;
+      const status = t('status', i + 1, n, left);
+      say('recState', 'blue', status);
+      const p = job.parts[i], wav = recWav(job.audio.samples.subarray(p[0], p[1]), job.audio.rate);
+      let text;
+      for(let attempt = 0; ; attempt++){
+        try { text = await recSend(job, wav, 'part-' + String(i + 1).padStart(3, '0') + '.wav'); break; }
+        catch(e){
+          if(!alive()) return;
+          if(!e.retry || attempt >= REC.WAITS.length) throw e;
+          say('recState', 'amber', t('retry', i + 1, e.message));
+          await new Promise(r => { job.wake = r; setTimeout(r, REC.WAITS[attempt]); });
+          if(!alive()) return;
+          say('recState', 'blue', status);
+        }
+      }
+      if(!alive()) return;
+      if(text){ job.heard++; recAppend(text); }
+      job.next++;
+    }
+    job.running = false; job.finished = true; job.audio = null;
+    if(job.heard) say('recState', 'green', t('doneOk', n));
+    else say('recState', 'amber', t('noSpeech'));
+  } catch(e){
+    if(REC.job !== job) return;
+    job.running = false;
+    const n = job.parts ? job.parts.length : 0;
+    say('recState', 'amber', (n ? t('stoppedAt', job.next + 1, n) : '') + e.message + (job.next > 0 ? t('soFar') : ''));
+  }
+  recButtons();
+}
+
+/* ---------- Transcript -> minutes (talks to n8n /minutes-tidy) ---------- */
+function renderMinutes(m, lang){
+  const L = I18N[lang === 'zh-tw' ? 'zh' : 'en'], ul = a => '<ul>' + a.map(x => '<li>' + escH(x) + '</li>').join('') + '</ul>';
+  let h = '';
+  if(m.title) h += '<h2>' + escH(m.title) + '</h2>';
+  if(m.summary) h += '<h3>' + L.summary + '</h3><p>' + escH(m.summary) + '</p>';
+  (m.sections || []).forEach(s => { if(s.heading) h += '<h3>' + escH(s.heading) + '</h3>'; if(s.points.length) h += ul(s.points); });
+  if(m.decisions.length) h += '<h3>' + L.decisions + '</h3>' + ul(m.decisions);
+  if(m.action_items.length){
+    h += '<h3>' + L.actions + '</h3><table><thead><tr><th>' + L.owner + '</th><th>' + L.task + '</th><th>' + L.due + '</th></tr></thead><tbody>' +
+      m.action_items.map(a => '<tr><td>' + escH(a.owner) + '</td><td>' + escH(a.task) + '</td><td>' + escH(a.due) + '</td></tr>').join('') + '</tbody></table>';
+  }
+  return h;
+}
+async function tidy(){
+  if(TIDYING || recRunning()) return;
+  const raw = $('raw').value.trim();
+  if(raw.length < 20){ say('tidyState', 'amber', t('needText')); return; }
+  if(!recKeys().length){ askKey(); say('tidyState', 'amber', t('needKey')); return; }
+  const lang = $('lang').value, names = $('names').value.trim();
+  TIDYING = true; recButtons(); say('tidyState', 'blue', t('tidying'));
+  try {
+    let data = null, status = 0, tried = 0;
+    for(const key of recKeys()){
+      tried++;
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 170000);
+      let res;
+      try {
+        res = await fetch(N8N_BASE + '/minutes-tidy', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ raw, token:key, lang, names }), signal:ctl.signal });
+        status = res.status; data = null; try { data = await res.json(); } catch(e){}
+      } catch(e){ throw recFail(e.name === 'AbortError' ? t('slowTidy') : t('noReach'), false); }
+      finally { clearTimeout(timer); }
+      if(data && data.ok === true){ if(key === $('key').value.trim()) lsSet('oright_prompt_token', key); break; }
+      if(String((data && data.error) || '').indexOf('BAD_KEY') === 0){ data = null; status = 'bad_key'; continue; }
+      break;
+    }
+    if(status === 'bad_key'){ askKey(); throw recFail(t('keyBadTidy'), false); }
+    if(status === 404) throw recFail(t('notActiveM'), false);
+    if(!data || data.ok !== true){
+      const err = String((data && data.error) || '');
+      throw recFail(err ? (err === 'NOTES_TOO_SHORT' ? t('tooShort') : srvErr(err)) : t('badAnswer', status), false);
+    }
+    $('out').innerHTML = renderMinutes(data.minutes, lang);
+    $('resultCard').style.display = '';
+    say('tidyState', 'green', t('tidyDone'));
+    say('copyState', '', '');
+    $('resultCard').scrollIntoView({ behavior:'smooth', block:'start' });
+  } catch(e){ say('tidyState', 'red', e.message); }
+  TIDYING = false; recButtons();
+}
+
+/* ---------- Result: copy, download, start over ---------- */
+function outHTML(){
+  const c = $('out').cloneNode(true);
+  c.querySelectorAll('table').forEach(t => t.setAttribute('style', 'border-collapse:collapse;width:100%'));
+  c.querySelectorAll('th,td').forEach(x => x.setAttribute('style', 'border:1px solid #999;padding:4px 8px;text-align:left;vertical-align:top'));
+  return '<div style="font-family:Arial,sans-serif;font-size:11pt">' + c.innerHTML + '</div>';
+}
+function outText(){
+  return $('out').innerText.replace(/\n{3,}/g, '\n\n').trim();
+}
+async function copyOut(){
+  const html = outHTML(), text = outText();
+  try {
+    if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html':new Blob([html], { type:'text/html' }), 'text/plain':new Blob([text], { type:'text/plain' }) })]);
+    } else { await navigator.clipboard.writeText(text); }
+    say('copyState', 'green', t('copied'));
+  } catch(e){
+    const r = document.createRange(); r.selectNodeContents($('out')); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    say('copyState', 'amber', t('copyBlocked'));
+  }
+}
+function downloadOut(){
+  const a = document.createElement('a'), h = $('out').querySelector('h2');
+  const name = ((h ? h.textContent : t('untitled')).replace(/[^\w一-鿿]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || t('untitled')) + '.txt';
+  a.href = URL.createObjectURL(new Blob([outText()], { type:'text/plain;charset=utf-8' })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function startOver(){
+  if(recRunning() || TIDYING) return;
+  if(($('raw').value.trim() || $('resultCard').style.display !== 'none') && !confirm(t('confirmClear'))) return;
+  recReset(); $('raw').value = ''; grow($('raw')); $('out').innerHTML = ''; $('resultCard').style.display = 'none'; $('rec').value = '';
+  say('recState', '', ''); say('tidyState', '', ''); say('copyState', '', ''); recButtons();
+}
+try { const saved = localStorage.getItem('oright_minutes_ui'); UI = saved === 'zh' || saved === 'en' ? saved : (/^zh/i.test(navigator.language || '') ? 'zh' : 'en'); } catch(e){}
+applyUi();
+</script>
+</body>
+</html>

@@ -429,7 +429,7 @@ async function tidy(){
       const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 170000);
       let res;
       try {
-        res = await fetch(N8N_BASE + '/minutes-tidy', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ raw, token:key, lang, names }), signal:ctl.signal });
+        res = await fetch(N8N_BASE + '/minutes-tidy', { method:'POST', headers:{ 'Content-Type':'text/plain;charset=UTF-8' }, body:JSON.stringify({ raw, token:key, lang, names }), signal:ctl.signal });
         status = res.status; data = null; try { data = await res.json(); } catch(e){}
       } catch(e){ throw recFail(e.name === 'AbortError' ? t('slowTidy') : t('noReach'), false); }
       finally { clearTimeout(timer); }

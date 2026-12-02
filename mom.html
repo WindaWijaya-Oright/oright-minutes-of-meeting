@@ -44,7 +44,12 @@ button:disabled{opacity:.5;cursor:default}
 @media(max-width:600px){.two{grid-template-columns:1fr}.card{padding:18px 16px}}
 #out{border:1px solid var(--border);border-radius:12px;padding:20px 22px;background:#fff;outline:none;margin-top:14px}
 #out:focus{border-color:var(--brand)}
-#out h2{font-size:21px;margin-bottom:12px}
+#out .mt{font-size:18px;font-weight:700}
+#out .hd{font-size:15px;font-weight:700;color:var(--deep)}
+#out .tp{font-weight:700;margin-top:6px}
+#out .pt{padding-left:18px}
+#out .gap{height:10px}
+#out .ln{font-size:14.5px}
 #out h3{font-size:15px;margin:18px 0 6px;color:var(--deep)}
 #out p{margin:0 0 6px;font-size:14.5px}
 #out ul{margin:0;padding-left:20px;font-size:14.5px}
@@ -81,7 +86,12 @@ button:disabled{opacity:.5;cursor:default}
     <div class="two">
       <div><label class="f" for="lang" data-t="langLbl"></label>
         <select id="lang"><option value="en">English</option><option value="zh-tw">繁體中文</option></select></div>
+      <div><label class="f" for="mdate" data-t="dateLbl"></label>
+        <input type="text" id="mdate" maxlength="40" data-ph="datePh" autocomplete="off"></div>
     </div>
+    <label class="f" for="mpeople" data-t="peopleLbl"></label>
+    <input type="text" id="mpeople" maxlength="500" data-ph="peoplePh" autocomplete="off">
+    <label class="consent"><input type="checkbox" id="mowners"><span data-t="ownersLbl"></span></label>
     <div class="row"><button class="primary" id="tidyBtn" onclick="tidy()" data-t="tidy"></button><button id="clearBtn" onclick="startOver()" data-t="startOver"></button></div>
     <div id="tidyState" aria-live="polite"></div>
   </div>
@@ -141,7 +151,7 @@ const I18N = {
     consent:'All attendees agreed to be recorded and to have the recording transcribed by AI', keyLbl:'Team key', keyPh:"Same team key as the O'right dashboard",
     recBtn:'Transcribe recording', recRun:'Transcribing…', recCont:n => 'Continue from part ' + n, stop:'Stop',
     s2:'2. Transcript or notes', s2sub:'The transcript appears here. You can fix it or paste your own text. English and Mandarin can be mixed.', rawPh:'Transcript or notes',
-    langLbl:'Write the minutes in', tidy:'Tidy with AI', startOver:'Start over',
+    langLbl:'Write the minutes in', dateLbl:'Meeting date (optional)', datePh:'For example 2 Dec 2026', peopleLbl:'Participants (optional)', peoplePh:'Names and roles, if you want them in the minutes', ownersLbl:'Add owners to the action items (only when the meeting clearly named them)', tidy:'Tidy with AI', startOver:'Start over',
     s3:'3. Minutes', s3sub:'You can edit the text below before copying. Check names, numbers and owners against the recording.', copy:'Copy', dl:'Download .txt',
     pickFile:'Choose a recording first (m4a, mp3, wav or mp4).', badType:'This file type is not supported. Use m4a, mp3, wav or mp4.',
     needConsent:'Tick the box to confirm that all attendees agreed.', needKey:'Type the team key first.',
@@ -160,7 +170,7 @@ const I18N = {
     slowTidy:'The server took too long to answer. Try again.', noReach:'Could not reach the server.', notActiveM:'The minutes-tidy workflow is not active in n8n.', tooShort:'The text is too short.',
     tidyDone:'Done. The minutes are below.', copied:'Copied. Paste it into an email, Word or Google Docs.', copyBlocked:'The browser blocked copying. The text is selected: press Ctrl+C (Cmd+C on Mac).',
     confirmClear:'Clear the transcript and the minutes?\n\nThis cannot be undone.',
-    summary:'Summary', decisions:'Decisions', actions:'Action items', owner:'Owner', task:'Task', due:'Due', untitled:'meeting-minutes', errors:{}
+    mDate:'Meeting Date', mPeople:'Participants', mTopic:'Meeting Topic', h1:'I. Key Discussion Points', h2:'II. Action Items', h3:'III. Open Items', next:'Next Meeting', untitled:'meeting-minutes', errors:{}
   },
   zh: {
     title:'會議紀錄', pageTitle:"O'right 會議紀錄",
@@ -170,7 +180,7 @@ const I18N = {
     consent:'所有與會者都同意錄音，也同意用 AI 把錄音轉成文字', keyLbl:'團隊金鑰', keyPh:"和 O'right 儀表板用的同一組團隊金鑰",
     recBtn:'開始轉成文字', recRun:'轉換中…', recCont:n => '從第 ' + n + ' 段繼續', stop:'停止',
     s2:'2. 逐字稿或筆記', s2sub:'逐字稿會出現在這裡，可以直接修改，也可以貼上自己的文字。中文和英文可以混用。', rawPh:'逐字稿或筆記',
-    langLbl:'會議紀錄的語言', tidy:'AI 整理', startOver:'重新開始',
+    langLbl:'會議紀錄的語言', dateLbl:'會議日期（選填）', datePh:'例如 2026/12/02', peopleLbl:'與會人員（選填）', peoplePh:'姓名和職稱，想放進紀錄的話再填', ownersLbl:'待辦事項要標負責人（只有會議中明確指定時才會標）', tidy:'AI 整理', startOver:'重新開始',
     s3:'3. 會議紀錄', s3sub:'複製前可以直接修改下面的文字。請對照錄音確認人名、數字和負責人。', copy:'複製', dl:'下載 .txt',
     pickFile:'請先選擇錄音檔（m4a、mp3、wav 或 mp4）。', badType:'不支援這個檔案格式，請使用 m4a、mp3、wav 或 mp4。',
     needConsent:'請勾選，確認所有與會者都同意錄音。', needKey:'請先輸入團隊金鑰。',
@@ -189,7 +199,7 @@ const I18N = {
     slowTidy:'伺服器回應太久，請再試一次。', noReach:'連不上伺服器。', notActiveM:'n8n 裡的 minutes-tidy 流程沒有啟用。', tooShort:'文字太短。',
     tidyDone:'完成，會議紀錄在下面。', copied:'已複製，可以直接貼到電子郵件、Word 或 Google 文件。', copyBlocked:'瀏覽器擋住了複製。文字已經選取，請按 Ctrl+C（Mac 按 Cmd+C）。',
     confirmClear:'要清除逐字稿和會議紀錄嗎？\n\n清除後無法復原。',
-    summary:'摘要', decisions:'決議', actions:'待辦事項', owner:'負責人', task:'事項', due:'期限', untitled:'會議紀錄',
+    mDate:'會議日期', mPeople:'與會人員', mTopic:'會議主題', h1:'一、重點討論事項', h2:'二、待辦事項', h3:'三、未決事項', next:'下次會議', untitled:'會議紀錄',
     errors:{
       CONSENT_REQUIRED:'請先確認所有與會者都同意錄音。', NO_AUDIO:'沒有收到錄音檔。', FILE_TYPE_NOT_SUPPORTED:'不支援這個檔案格式。', FILE_TOO_LARGE:'檔案太大。',
       SETUP_NEEDED:'伺服器還沒設定好團隊金鑰。', CONFIG_READ_FAILED:'伺服器讀不到設定。', AI_ERROR:'AI 服務發生錯誤。', AI_REFUSED:'AI 拒絕處理這段內容。',
@@ -403,16 +413,24 @@ async function recStart(){
 
 /* ---------- Transcript -> minutes (talks to n8n /minutes-tidy) ---------- */
 function renderMinutes(m, lang){
-  const L = I18N[lang === 'zh-tw' ? 'zh' : 'en'], ul = a => '<ul>' + a.map(x => '<li>' + escH(x) + '</li>').join('') + '</ul>';
+  const L = I18N[lang === 'zh-tw' ? 'zh' : 'en'], sep = lang === 'zh-tw' ? '：' : ': ';
+  const row = (cls, txt) => '<div class="' + cls + '">' + escH(txt) + '</div>';
+  const gap = '<div class="gap"></div>';
   let h = '';
-  if(m.title) h += '<h2>' + escH(m.title) + '</h2>';
-  if(m.summary) h += '<h3>' + L.summary + '</h3><p>' + escH(m.summary) + '</p>';
-  (m.sections || []).forEach(s => { if(s.heading) h += '<h3>' + escH(s.heading) + '</h3>'; if(s.points.length) h += ul(s.points); });
-  if(m.decisions.length) h += '<h3>' + L.decisions + '</h3>' + ul(m.decisions);
-  if(m.action_items.length){
-    h += '<h3>' + L.actions + '</h3><table><thead><tr><th>' + L.owner + '</th><th>' + L.task + '</th><th>' + L.due + '</th></tr></thead><tbody>' +
-      m.action_items.map(a => '<tr><td>' + escH(a.owner) + '</td><td>' + escH(a.task) + '</td><td>' + escH(a.due) + '</td></tr>').join('') + '</tbody></table>';
+  if(m.title) h += '<div class="mt">' + escH(m.title) + '</div>' + gap;
+  if(m.meeting_date) h += row('ln', L.mDate + sep + m.meeting_date);
+  if(m.participants) h += row('ln', L.mPeople + sep + m.participants);
+  if(m.meeting_topic) h += row('ln', L.mTopic + sep + m.meeting_topic);
+  if(m.discussion_points.length){
+    h += gap + row('hd', L.h1);
+    m.discussion_points.forEach((s, i) => {
+      h += row('ln tp', (i + 1) + '. ' + s.topic);
+      s.points.forEach(p => { h += row('ln pt', '\u2022 ' + p); });
+    });
   }
+  if(m.action_items.length){ h += gap + row('hd', L.h2); m.action_items.forEach((x, i) => { h += row('ln', (i + 1) + '. ' + x); }); }
+  if(m.open_items.length){ h += gap + row('hd', L.h3); m.open_items.forEach((x, i) => { h += row('ln', (i + 1) + '. ' + x); }); }
+  if(m.next_meeting) h += gap + row('ln', L.next + sep + m.next_meeting);
   return h;
 }
 async function tidy(){
@@ -420,7 +438,7 @@ async function tidy(){
   const raw = $('raw').value.trim();
   if(raw.length < 20){ say('tidyState', 'amber', t('needText')); return; }
   if(!recKeys().length){ askKey(); say('tidyState', 'amber', t('needKey')); return; }
-  const lang = $('lang').value, names = $('names').value.trim();
+  const lang = $('lang').value, names = $('names').value.trim(), date = $('mdate').value.trim(), participants = $('mpeople').value.trim(), owners = $('mowners').checked ? 'yes' : 'no';
   TIDYING = true; recButtons(); say('tidyState', 'blue', t('tidying'));
   try {
     let data = null, status = 0, tried = 0;
@@ -429,7 +447,7 @@ async function tidy(){
       const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 170000);
       let res;
       try {
-        res = await fetch(N8N_BASE + '/minutes-tidy', { method:'POST', headers:{ 'Content-Type':'text/plain;charset=UTF-8' }, body:JSON.stringify({ raw, token:key, lang, names }), signal:ctl.signal });
+        res = await fetch(N8N_BASE + '/minutes-tidy', { method:'POST', headers:{ 'Content-Type':'text/plain;charset=UTF-8' }, body:JSON.stringify({ raw, token:key, lang, names, date, participants, owners }), signal:ctl.signal });
         status = res.status; data = null; try { data = await res.json(); } catch(e){}
       } catch(e){ throw recFail(e.name === 'AbortError' ? t('slowTidy') : t('noReach'), false); }
       finally { clearTimeout(timer); }
@@ -454,13 +472,13 @@ async function tidy(){
 
 /* ---------- Result: copy, download, start over ---------- */
 function outHTML(){
+  const st = { mt:'font-weight:bold;font-size:13pt', hd:'font-weight:bold', tp:'font-weight:bold;margin-top:4px', pt:'margin-left:18px', gap:'height:8px' };
   const c = $('out').cloneNode(true);
-  c.querySelectorAll('table').forEach(t => t.setAttribute('style', 'border-collapse:collapse;width:100%'));
-  c.querySelectorAll('th,td').forEach(x => x.setAttribute('style', 'border:1px solid #999;padding:4px 8px;text-align:left;vertical-align:top'));
-  return '<div style="font-family:Arial,sans-serif;font-size:11pt">' + c.innerHTML + '</div>';
+  c.querySelectorAll('div').forEach(d => { const k = d.className.split(' ').filter(x => st[x])[0]; if(k) d.setAttribute('style', st[k] + (d.classList.contains('pt') && d.classList.contains('tp') ? '' : '')); });
+  return '<div style="font-family:Arial,sans-serif;font-size:11pt;line-height:1.5">' + c.innerHTML + '</div>';
 }
 function outText(){
-  return $('out').innerText.replace(/\n{3,}/g, '\n\n').trim();
+  return Array.from($('out').children).map(d => d.classList.contains('gap') ? '' : (d.classList.contains('pt') ? '   ' : '') + d.textContent).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 async function copyOut(){
   const html = outHTML(), text = outText();
@@ -475,7 +493,7 @@ async function copyOut(){
   }
 }
 function downloadOut(){
-  const a = document.createElement('a'), h = $('out').querySelector('h2');
+  const a = document.createElement('a'), h = $('out').querySelector('.mt');
   const name = ((h ? h.textContent : t('untitled')).replace(/[^\w一-鿿]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || t('untitled')) + '.txt';
   a.href = URL.createObjectURL(new Blob([outText()], { type:'text/plain;charset=utf-8' })); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -483,7 +501,7 @@ function downloadOut(){
 function startOver(){
   if(recRunning() || TIDYING) return;
   if(($('raw').value.trim() || $('resultCard').style.display !== 'none') && !confirm(t('confirmClear'))) return;
-  recReset(); $('raw').value = ''; grow($('raw')); $('out').innerHTML = ''; $('resultCard').style.display = 'none'; $('rec').value = '';
+  recReset(); $('raw').value = ''; $('mdate').value = ''; $('mpeople').value = ''; $('mowners').checked = false; grow($('raw')); $('out').innerHTML = ''; $('resultCard').style.display = 'none'; $('rec').value = '';
   say('recState', '', ''); say('tidyState', '', ''); say('copyState', '', ''); recButtons();
 }
 try { const saved = localStorage.getItem('oright_minutes_ui'); UI = saved === 'zh' || saved === 'en' ? saved : (/^zh/i.test(navigator.language || '') ? 'zh' : 'en'); } catch(e){}
